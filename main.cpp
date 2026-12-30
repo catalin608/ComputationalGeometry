@@ -34,7 +34,11 @@ int main()
     std::random_device rd;
     std::mt19937 gen(rd());
 
-    std::uniform_real_distribution<double> dist(minVal, maxVal);
+    //std::uniform_real_distribution<double> dist(minVal, maxVal);
+    double mean = 0.5;
+    double stddev = 0.1;
+
+    std::normal_distribution<double> dist(mean, stddev);
     //*Random number generator from ChatGPT====================
 
     std::vector<Point> points(nbPoints);
