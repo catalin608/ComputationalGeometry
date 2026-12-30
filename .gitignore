@@ -1,0 +1,10 @@
+# Generated data
+*.csv
+
+# Compiled executables
+main
+*.o
+
+# Python
+__pycache__/
+*.pyc
