@@ -3,13 +3,16 @@
 #include <algorithm>
 #include <fstream>
 #include <random>
-#include <tuple> //* for std::tie() to make tuple
 #include "ConvexHull.hpp"
 
-//* Compare in lexicographical order using std::tie() to make tuple
+//* Compare in lexicographical order
 bool compare(const Point& a, const Point& b) 
 {
-    return std::tie(a.x, a.y) < std::tie(b.x, b.y);
+    if (a.x != b.x)
+    {
+        return a.x < b.x;
+    }
+    return a.y < b.y;
 }    
 
 bool isLeftTurn(const std::vector<Point>::const_iterator start, const std::vector<Point>::const_iterator end) 
