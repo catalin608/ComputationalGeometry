@@ -4,10 +4,7 @@
 #include <fstream>
 #include <random>
 #include <tuple> //* for std::tie() to make tuple
-
-struct Point {
-    double x, y;
-};
+#include "ConvexHull.hpp"
 
 //* Compare in lexicographical order using std::tie() to make tuple
 bool compare(const Point& a, const Point& b) 
@@ -64,43 +61,35 @@ std::vector<Point> computeConvexHull(const std::vector<Point>& points)
     return convexHull;
 }
 
-int main()
+
+//*                                            ^R.
+//*                                           /
+//*                                          /
+//*                                         /
+//*                                        /
+//* 3 points P,Q and R.                  P.------------------------------>Q.
+//* Then, R becomes Q and we keep searching for the next point that makes a left turn with respect to the line segment PQ.
+//* This algo is O(N.h) where h is the complexity of the convexe hull and N the number of points.
+std::vector<Point> computeConvexHullV2(const std::vector<Point>& points)
 {
-    int nbPoints = 1000;
-    double minVal = 0.2, maxVal = 0.8; 
-
-    //*Random number generator from ChatGPT====================
-    std::random_device rd;
-    std::mt19937 gen(rd());
-
-    //std::uniform_real_distribution<double> dist(minVal, maxVal);
-    double mean = 0.5;
-    double stddev = 0.1;
-
-    std::normal_distribution<double> dist(mean, stddev);
-    //*Random number generator from ChatGPT====================
-
-    std::vector<Point> points(nbPoints);
-    for(int i = 0; i < nbPoints; ++i) 
+    std::vector<Point> convexHull;
+    size_t n = points.size();
+    Point P = points[n - 1];
+    convexHull.push_back(P);
+    for(int i = n - 2; i >= 0; --i)
     {
-        points[i].x = dist(gen);
-        points[i].y = dist(gen);
+        Point Q = points[i];
+        for(int j = i - 1; j >= 0; --j)
+        {
+            Point R = points[j];
+            if(isLeftTurn(P, Q, R))
+            {
+                Q = R;
+            }
+        }
+        convexHull.push_back(Q);
+        P = Q;
     }
-    std::sort(points.begin(), points.end(), compare);
 
-    std::vector<Point> convexHull = computeConvexHull(points);
-
-    //! Export from ChatGPT=====================
-    // Export all points
-    std::ofstream filePoints("points.csv");
-    for (const auto& p : points)
-        filePoints << p.x << "," << p.y << "\n";
-
-    // Export convex hull
-    std::ofstream fileHull("hull.csv");
-    for (const auto& p : convexHull)
-        fileHull << p.x << "," << p.y << "\n";
-    //! Export from ChatGPT=====================
-
-    return 0;
-}
+    return convexHull;
+} 

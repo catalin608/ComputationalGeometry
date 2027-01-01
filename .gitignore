@@ -1,12 +1,52 @@
+
+# =========================
+# CMake / Build
+# =========================
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# =========================
+# Compiled files
+# =========================
+*.o
+*.a
+*.so
+*.out
+*.exe
+chapter1
+chapter2
+chapter3
+
+# =========================
 # Generated data
+# =========================
 *.csv
 
-# Compiled executables
-main
-*.o
-
+# =========================
 # Python
+# =========================
 __pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
 
-*.txt
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+
+
+.vscode/
